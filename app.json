@@ -15,6 +15,11 @@
     },
     "android": {
       "package": "com.zeroenglish.kids"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "fdca494e-ab2d-4fb2-8885-e6f15c45ea67"
+      }
     }
   }
 }
