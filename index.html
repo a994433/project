@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZERO ENGLISH">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>ZERO ENGLISH｜英语训练营</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#102a49;--panel2:#173b63;--blue:#4ba3ff;--cyan:#8bd9ff;--gold:#ffd56a;--white:#f5f8ff;--muted:#b9cbe0;--green:#75d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#17436b 0,var(--bg) 55%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;min-height:100vh}
+header{padding:calc(env(safe-area-inset-top) + 14px) 20px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#071426eF;backdrop-filter:blur(12px);z-index:2}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.3px;color:var(--gold)}.sub{font-size:11px;color:var(--muted);margin-top:4px}.stars{background:var(--panel2);border-radius:20px;padding:8px 13px;color:var(--gold);font-weight:800}
+main{padding:12px 16px calc(100px + env(safe-area-inset-bottom));max-width:620px;margin:auto}.hero,.card{background:linear-gradient(145deg,#123354,var(--panel));border:1px solid #24517d;border-radius:23px;padding:20px;margin-bottom:15px;box-shadow:0 12px 30px #0002}
+.hero{text-align:center}.orbit{height:142px;width:142px;border:2px solid var(--blue);border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;box-shadow:0 0 35px #4ba3ff35}.emblem{width:102px;height:102px;border-radius:50%;background:linear-gradient(145deg,#f7fbff,#a8c7e8);border:5px solid var(--blue);display:grid;place-items:center;color:#12345a;font-size:63px;font-weight:950;text-shadow:2px 2px #fff}
+.hero h2{font-size:14px;letter-spacing:1px;color:var(--gold);margin:8px 0}.hero p{line-height:1.6}.tiny{font-size:10px;color:var(--muted)}.section{font-size:20px;font-weight:850;margin:24px 4px 12px}.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);line-height:1.55;font-size:14px}.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--blue);color:#06172a;font-size:15px;font-weight:850;padding:14px;margin-top:12px;cursor:pointer}.btn.alt{background:var(--panel2);border:1px solid var(--blue);color:var(--white)}.eyebrow{color:var(--cyan);font-size:12px;font-weight:850;letter-spacing:1px}.word{font-size:48px;color:var(--gold);font-weight:950;text-align:center;margin:22px 0 6px}.meaning{text-align:center;font-size:23px;margin:8px}.example{background:var(--panel2);padding:15px;border-radius:13px;text-align:center;color:var(--cyan);margin:14px 0}.option{display:block;width:100%;padding:15px;margin-top:10px;background:var(--panel2);color:white;border:1px solid #2a5a88;border-radius:13px;font-size:17px;font-weight:700}.feedback{text-align:center;color:var(--gold);margin:18px 0}.input{width:100%;padding:14px;border-radius:12px;background:#0a1d33;color:white;border:1px solid #2a5a88;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;background:#102a49f2;border-top:1px solid #1d4268;backdrop-filter:blur(15px);z-index:3}nav button{flex:1;border:0;background:none;color:var(--muted);font-size:13px;font-weight:750;padding:8px 2px}nav button.active{color:var(--gold)}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">ZERO ENGLISH</div><div class="sub">赛罗英语训练营 · 儿童英语启蒙</div></div><div class="stars">★ <span id="stars">0</span></div></header>
+<main>
+<section id="home">
+ <div class="hero"><div class="orbit"><div class="emblem">Z</div></div><h2>ZERO TRAINING ACADEMY</h2><p id="greeting">Hello, little hero! Ready for today's mission?</p><div class="tiny">原创训练徽章占位图，非官方赛罗形象</div></div>
+ <div class="section">今日训练任务</div>
+ <div class="card"><h3>🚀 单词星球</h3><p>听发音、看中文、学习基础英语单词。</p><button class="btn" data-go="words">开始单词训练</button></div>
+ <div class="card"><h3>⚡ 英语挑战</h3><p>完成小测验，赢得训练星星。</p><button class="btn" data-go="quiz">进入挑战</button></div>
+ <div class="card"><h3>🎧 今日口语</h3><p id="dailyLine">跟读一句：My name is Zero.</p><button class="btn alt" id="dailySpeak">播放口语示范</button></div>
+</section>
+<section id="words" class="hidden"><div class="card"><div class="eyebrow" id="wordCount">WORD MISSION · 1/5</div><div class="word" id="word">hello</div><div class="meaning" id="meaning">你好</div><div class="example" id="example">Hello, Zero!</div><button class="btn" id="speakWord">🔊 听英语发音</button><button class="btn alt" id="speakExample">听例句</button><button class="btn" id="nextWord">下一个单词 →</button><p id="wordFeedback">听一听，再跟着读出来。</p></div></section>
+<section id="quiz" class="hidden"><div class="card"><div class="eyebrow">HERO QUIZ · 英雄挑战</div><h3>What does “apple” mean?</h3><p>“Apple” 是什么意思？</p><div id="options"></div><div class="feedback" id="quizFeedback">选出正确答案，赢得一颗星星！</div><button class="btn hidden" id="again">再挑战一次</button></div></section>
+<section id="parent" class="hidden"><div class="card"><div class="eyebrow">PARENT ZONE</div><h3>家长学习中心</h3><p>设置孩子的英文名或昵称。</p><input id="childName" class="input" maxlength="24" placeholder="孩子的英文名或昵称"><button class="btn" id="saveName">保存称呼</button><p class="feedback">已获得训练星星：<strong id="parentStars">0</strong> ★</p><p>学习进度保存在当前设备浏览器中，不上传儿童语音。</p><p class="notice">本免费版本使用设备自带英语语音合成。语音识别和 AI 实时对话暂未接入；浏览器支持情况因设备而异。</p></div></section>
+</main>
+<nav><button class="active" data-tab="home">基地</button><button data-tab="words">单词</button><button data-tab="quiz">挑战</button><button data-tab="parent">家长</button></nav>
+<script>
+const lessons=[{w:"hello",m:"你好",e:"Hello, Zero!"},{w:"apple",m:"苹果",e:"I like apples."},{w:"star",m:"星星",e:"Look at the star."},{w:"friend",m:"朋友",e:"You are my friend."},{w:"hero",m:"英雄",e:"I am a little hero."}];
+let index=0,stars=Number(localStorage.getItem("ze_stars")||0),done=false,name=localStorage.getItem("ze_name")||"";
+const $=id=>document.getElementById(id);
+function show(tab){document.querySelectorAll("main section").forEach(s=>s.classList.toggle("hidden",s.id!==tab));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));window.scrollTo(0,0)}
+function say(text){if(!("speechSynthesis"in window)){alert("当前浏览器暂不支持语音播放");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.78;speechSynthesis.speak(u)}
+function paint(){const l=lessons[index];$("wordCount").textContent="WORD MISSION · "+(index+1)+"/"+lessons.length;$("word").textContent=l.w;$("meaning").textContent=l.m;$("example").textContent=l.e;$("stars").textContent=stars;$("parentStars").textContent=stars;$("childName").value=name;$("dailyLine").textContent="跟读一句：My name is "+(name||"Zero")+"."}
+function earn(){stars++;localStorage.setItem("ze_stars",stars);paint()}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$("speakWord").onclick=()=>say(lessons[index].w);$("speakExample").onclick=()=>say(lessons[index].e);$("nextWord").onclick=()=>{index=(index+1)%lessons.length;paint();$("wordFeedback").textContent="New word unlocked. Listen and repeat!"};
+$("dailySpeak").onclick=()=>say("My name is "+(name||"Zero")+". Nice to meet you!");
+function quiz(){done=false;$("quizFeedback").textContent="选出正确答案，赢得一颗星星！";$("again").classList.add("hidden");$("options").innerHTML="";["苹果","星星","朋友"].forEach((v,i)=>{const b=document.createElement("button");b.className="option";b.textContent=v;b.onclick=()=>{if(i===0&&!done){done=true;earn();$("quizFeedback").textContent="Excellent! You are a brave little hero!";say("Excellent! You are a brave little hero!")}else if(i!==0){$("quizFeedback").textContent="Good try! Let's try one more time." ;say("Good try! Let's try one more time.")}else{$("quizFeedback").textContent="Mission complete! Great work!"}};$("options").appendChild(b)});$("again").classList.remove("hidden")}
+$("again").onclick=quiz;$("saveName").onclick=()=>{name=$("childName").value.trim();localStorage.setItem("ze_name",name);paint();$("greeting").textContent="Hello, "+(name||"little hero")+"! Ready for today's mission?"};
+paint();quiz();
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
