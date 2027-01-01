@@ -14,9 +14,6 @@
     },
     "android": {
       "package": "com.zeroenglish.kids"
-    },
-    "plugins": [
-      "expo-speech"
-    ]
+    }
   }
 }
