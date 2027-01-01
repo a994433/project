@@ -26,6 +26,8 @@ jobs:
           node-version: 22
       - name: Install project dependencies
         run: npm install
+      - name: Validate Expo configuration
+        run: npx expo config --json
       - name: Link repository to Expo project
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
@@ -34,7 +36,7 @@ jobs:
             echo "::error::GitHub Actions secret EXPO_TOKEN is missing."
             exit 1
           fi
-          npx --yes eas-cli@latest init --non-interactive
+          npx --yes eas-cli@latest init --account project11 --non-interactive
           npx --yes eas-cli@latest project:info
       - name: Save Expo project ID to repository
         run: |
