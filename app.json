@@ -2,6 +2,7 @@
   "expo": {
     "name": "ZERO ENGLISH",
     "slug": "zero-english",
+    "owner": "project11",
     "version": "0.1.0",
     "orientation": "default",
     "userInterfaceStyle": "dark",
