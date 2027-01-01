@@ -1,0 +1,9 @@
+{
+  "name": "ZERO ENGLISH - 赛罗英语训练营",
+  "short_name": "ZERO ENGLISH",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "description": "免费儿童英语启蒙训练营"
+}
