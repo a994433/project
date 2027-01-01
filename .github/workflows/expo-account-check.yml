@@ -1,0 +1,28 @@
+name: ZERO ENGLISH - Expo account check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/expo-account-check.yml"
+  workflow_dispatch:
+
+jobs:
+  expo-account:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify Expo token and account
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::GitHub Actions secret EXPO_TOKEN is missing or empty."
+            exit 1
+          fi
+          npx --yes eas-cli@latest whoami
