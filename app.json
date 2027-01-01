@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "ZERO ENGLISH",
+    "slug": "zero-english",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#071426"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zeroenglish.kids"
+    },
+    "android": {
+      "package": "com.zeroenglish.kids"
+    },
+    "plugins": [
+      "expo-speech"
+    ]
+  }
+}
